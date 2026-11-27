@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* Lado Esquerdo: Formulário */
+.form-section {
+  max-width: 528px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+.form-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.form-header h1 {
+  font-size: 24px;
+  color: #292524;
+}
+
+.form-header p {
+  font-size: 16px;
+  color: #57534E;
+  line-height: 1.5;
+}
+
+.h2-info {
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #292524;
+  margin-bottom: 24px;
+}
+
+.registro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  font-size: 14px;
+  color: #57534E;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  height: 48px;
+  padding: 12px 16px;
+  border: 1px solid #D6D3D1;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #292524;
+  background-color: #FFFFFF;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+  border-color: #2135A6;
+}
+
+select {
+  
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  background-image: url("arrow-down-01.png"); 
+  background-repeat: no-repeat;
+  background-position: right 1rem center; 
+  background-size: 1.5rem; 
+  
+  padding-right: 3rem; 
+}
+
+.error {
+  font-size: 12px;
+  color: #DC2626;
+}
+
+.termos-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: #57534E;
+}
+
+.termos-group a {
+  color: #E43A12;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.botoes button{
+  min-width: 7.5rem;        
+  height: 3rem;             
+  padding: 0.75rem 1.5rem;  
+  border-radius: 0.5rem;    
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;              
+  transition: 0.2s;
+}
+
+.btn-cancelar {
+  background-color: #FFFFFF;
+  color: #E43A12;
+  border: 1px solid #E43A12;
+}
+
+.btn-inscricao {
+  background-color: #E43A12;
+  color: #FFFFFF;
+  border: 1px solid #E43A12; 
+}
+
+.btn-cancelar:hover {
+  background-color: #fff5f2;
+}
+
+.btn-inscricao:hover {
+  background-color: #c9300c;
+  border-color: #c9300c;
+}
+
+.Lado-azul {
+  background-color: #2135A6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 48px;
+}
+
+.lado-azul img {
+  max-width: 100%;
+  height: auto;
+}
+
+.banner-ilustração {
+  width: 31.25rem;   
+  height: 31.25rem;  /* 500px */
+  max-width: 100%;   
+  object-fit: contain;
+}
+
+
+.logo-ilustração {
+  margin-top: 30px;
+  object-fit: contain;
+}
