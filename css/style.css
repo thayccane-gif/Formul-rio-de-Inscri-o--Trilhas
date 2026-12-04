@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
 * {
   margin: 0;
@@ -13,7 +13,7 @@
   min-height: 100vh;
 }
 
-/* Lado Esquerdo: Formulário */
+
 .form-section {
   max-width: 528px;
   width: 100%;
@@ -47,15 +47,17 @@
   margin-bottom: 24px;
 }
 
-.registro-form {
+.registro-form,
+.input-group {
   display: flex;
   flex-direction: column;
+}
+
+.registro-form {
   gap: 24px;
 }
 
 .input-group {
-  display: flex;
-  flex-direction: column;
   gap: 6px;
 }
 
@@ -82,23 +84,34 @@
   border-color: #2135A6;
 }
 
-select {
-  
+.input-group select {
   appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-
-  background-image: url("arrow-down-01.png"); 
+  background-image: url("../assets/arrow-down-01.png");
   background-repeat: no-repeat;
-  background-position: right 1rem center; 
-  background-size: 1.5rem; 
-  
-  padding-right: 3rem; 
+  background-position: right 1rem center;
+  background-size: 1.5rem;
+  padding-right: 3rem;
+}
+
+.error,
+.success {
+  font-size: 12px;
 }
 
 .error {
-  font-size: 12px;
   color: #DC2626;
+}
+
+.input-group input[aria-invalid="true"] {
+  border-color: #DC2626;
+}
+
+.success {
+  color: #15803D;
+}
+
+.input-group input[aria-invalid="false"] {
+  border-color: #15803D;
 }
 
 .termos-group {
@@ -115,30 +128,24 @@ select {
   font-weight: 600;
 }
 
-.botoes button{
-  min-width: 7.5rem;        
-  height: 3rem;             
-  padding: 0.75rem 1.5rem;  
-  border-radius: 0.5rem;    
+.botoes button {
+  min-width: 7.5rem;
+  height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #E43A12;
+  border-radius: 0.5rem;
   font-weight: 500;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;              
-  transition: 0.2s;
 }
 
 .btn-cancelar {
   background-color: #FFFFFF;
   color: #E43A12;
-  border: 1px solid #E43A12;
 }
 
 .btn-inscricao {
   background-color: #E43A12;
   color: #FFFFFF;
-  border: 1px solid #E43A12; 
 }
 
 .btn-cancelar:hover {
@@ -150,7 +157,7 @@ select {
   border-color: #c9300c;
 }
 
-.Lado-azul {
+.lado-azul {
   background-color: #2135A6;
   display: flex;
   flex-direction: column;
@@ -166,14 +173,12 @@ select {
 }
 
 .banner-ilustração {
-  width: 31.25rem;   
-  height: 31.25rem;  /* 500px */
-  max-width: 100%;   
-  object-fit: contain;
+  width: 31.25rem;
+  max-width: 100%;
 }
 
-
-.logo-ilustração {
-  margin-top: 30px;
-  object-fit: contain;
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
 }

@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Formulário de inscrição</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/validacoes.js" defer></script>
 </head>
 <body>
     <main class="container">
     <section class="form-section">
-        <header>
+        <header class="form-header">
            <h1>Formulário de inscrição</h1>
            <p>Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
         </header>
@@ -26,12 +27,16 @@
               
             <div class="input-group">
                 <label for="nascimento">Data de Nascimento</label>
-                <input type="text" id="nascimento" name="nascimento" placeholder="00/00/0000"> 
+                <input type="text" id="nascimento" name="nascimento" inputmode="numeric" placeholder="00/00/0000" aria-describedby="nascimento-erro nascimento-sucesso">
+                <span class="error" id="nascimento-erro" hidden>Insira uma data válida em DD/MM/AAAA, até hoje.</span>
+                <span class="success" id="nascimento-sucesso" hidden>Data válida.</span>
             </div>
 
             <div class="input-group">
                 <label for="cpf">CPF</label>
-                <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00"> 
+                <input type="text" id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000.00" aria-describedby="cpf-erro cpf-sucesso">
+                <span class="error" id="cpf-erro" hidden>Confira os 11 dígitos do CPF.</span>
+                <span class="success" id="cpf-sucesso" hidden>CPF válido.</span>
             </div>
 
             <div class="input-group">
@@ -45,14 +50,16 @@
           
              <div class="input-group">
                 <label for="email">E-mail</label>
-                <input type="text" id="email" name="email" placeholder="Insira seu e-mail aqui"> 
-                <span class="error">Insira um e-mail válido</span>
+                <input type="email" id="email" name="email" placeholder="Insira seu e-mail aqui" aria-describedby="email-erro email-sucesso">
+                <span class="error" id="email-erro" hidden>Insira um e-mail válido, como nome@exemplo.com.</span>
+                <span class="success" id="email-sucesso" hidden>E-mail válido.</span>
             </div>
 
             <div class="input-group">
                 <label for="telefone">Telefone</label>
-                <input type="text" id="telefone" name="telefone" placeholder="(DDD) 00000-0000"> 
-                <span class="error">Insira um número de telefone válido</span>
+                <input type="tel" id="telefone" name="telefone" inputmode="numeric" placeholder="(98) 9 99999999" aria-describedby="telefone-erro telefone-sucesso">
+                <span class="error" id="telefone-erro" hidden>Insira o DDD e o número, com 10 ou 11 dígitos no total.</span>
+                <span class="success" id="telefone-sucesso" hidden>Telefone válido.</span>
             </div>
 
             <div class="termos-group">
@@ -70,13 +77,13 @@
     </section>
 
 
-<aside class="Lado-azul">
+<aside class="lado-azul">
     <div class="banner-ilustração">
-        <img src="Ilustration.png" alt="Ilustração de jovem com computador">
+        <img src="assets/Ilustration.png" alt="Ilustração de jovem com computador">
     </div>
 
     <div class="logo-ilustração">
-        <img src="logo-trilhas-inova.png" alt="Logo programa Trilhas inova">
+        <img src="assets/logo-trilhas-inova.png" alt="Logo programa Trilhas inova">
     </div>
 </aside>
 
