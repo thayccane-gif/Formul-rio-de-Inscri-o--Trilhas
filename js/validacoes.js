@@ -1,15 +1,18 @@
+const PAGINA_SUCESSO = "paginaSucesso.html";
+
 const formulario = document.querySelector(".registro-form");
-const email = document.querySelector("#email");
-const telefone = document.querySelector("#telefone");
-const cpf = document.querySelector("#cpf");
 const nome = document.querySelector("#nome");
 const nascimento = document.querySelector("#nascimento");
+const cpf = document.querySelector("#cpf");
+const email = document.querySelector("#email");
+const telefone = document.querySelector("#telefone");
+const termos = document.querySelector("#termos");
+const termosErro = document.getElementById("termos-erro");
 
 const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-const regexCpf = /^\d{3}\.\d{3}\.\d{3}\-\d{2}$/;
-
 
 formulario.noValidate = true;
+
 
 function configurarValidacao(campo, validar) {
     const erro = document.getElementById(`${campo.id}-erro`);
@@ -23,40 +26,39 @@ function configurarValidacao(campo, validar) {
         campo.removeAttribute("aria-invalid");
     }
 
-    function validarCampo() {
+    function checar(obrigatorio = false) {
         limparAvisos();
-        if (!campo.value.trim())
-             return;
 
-        const valido = validar();
+        const vazio = !campo.value.trim();
+        if (vazio && !obrigatorio) return false;
+
+        const valido = !vazio && validar();
         erro.hidden = valido;
         sucesso.hidden = !valido;
         campo.setAttribute("aria-invalid", String(!valido));
+        return valido;
     }
 
     campo.addEventListener("input", () => {
         limparAvisos();
-        if (campo.value.trim()) espera = setTimeout(validarCampo, 500);
+        if (campo.value.trim()) espera = setTimeout(checar, 500);
     });
-
-    campo.addEventListener("blur", () => {
-        if (campo.value) validarCampo();
-    });
-
+    campo.addEventListener("blur", () => checar());
     formulario.addEventListener("reset", limparAvisos);
-    return validarCampo;
+
+    return checar;
 }
+
 
 function aplicarMascara(campo, limite, formatar) {
     campo.addEventListener("input", () => {
-        const valorDigitado = campo.value;
-        const digitos = valorDigitado.replace(/\D/g, "").slice(0, limite);
-        const formatado = formatar(digitos);
+        const digitado = campo.value;
+        const formatado = formatar(digitado.replace(/\D/g, "").slice(0, limite));
+        if (digitado === formatado) return;
 
-        if (valorDigitado === formatado) return;
-
-        const digitosAteCursor = valorDigitado.slice(0, campo.selectionStart).replace(/\D/g, "").length;
+        const digitosAteCursor = digitado.slice(0, campo.selectionStart).replace(/\D/g, "").length;
         campo.value = formatado;
+
         let cursor = 0;
         let digitosPercorridos = 0;
         while (cursor < formatado.length && digitosPercorridos < digitosAteCursor) {
@@ -67,35 +69,23 @@ function aplicarMascara(campo, limite, formatar) {
     });
 }
 
-nome.addEventListener("input", () => {
-    const valor = nome.value.normalize("NFC").replace(/[^\p{L}\p{M} ]/gu, "");
-    if (nome.value !== valor) nome.value = valor;
-});
-
-aplicarMascara(telefone, 11, digitos => digitos
-    .replace(/^(\d{2})(\d)/, "($1) $2")
-    .replace(/^(\(\d{2}\) \d)(\d{8})$/, "$1 $2"));
-aplicarMascara(cpf, 11, digitos => digitos.match(/\d{1,3}/g)?.join(".") ?? "");
-aplicarMascara(nascimento, 8, digitos => digitos.replace(/^(\d{2})(\d{1,2})(\d{1,4})?$/, (_, dia, mes, ano) =>
-    ano ? `${dia}/${mes}/${ano}` : `${dia}/${mes}`
-));
+function telefoneValido(valor) {
+  
+    return /^\d{10,11}$/.test(valor.replace(/\D/g, ""));
+}
 
 function cpfValido(valor) {
-    if (!regexCpf.test(valor.replace(/\.(\d{2})$/, "-$1"))) return false;
-
     const digitos = valor.replace(/\D/g, "");
-    if (/^(\d)\1{10}$/.test(digitos)) return false;
+    if (digitos.length !== 11 || /^(\d)\1{10}$/.test(digitos)) return false;
 
-    for (let quantidade = 9; quantidade <= 10; quantidade++) {
+   
+    for (const quantidade of [9, 10]) {
         let soma = 0;
-        for (let indice = 0; indice < quantidade; indice++) {
-            soma += Number(digitos[indice]) * (quantidade + 1 - indice);
+        for (let i = 0; i < quantidade; i++) {
+            soma += Number(digitos[i]) * (quantidade + 1 - i);
         }
-
-        const verificador = (soma * 10) % 11 % 10;
-        if (verificador !== Number(digitos[quantidade])) return false;
+        if ((soma * 10) % 11 % 10 !== Number(digitos[quantidade])) return false;
     }
-
     return true;
 }
 
@@ -104,26 +94,72 @@ function nascimentoValido(valor) {
 
     const [dia, mes, ano] = valor.split("/").map(Number);
     const data = new Date(0);
-    data.setFullYear(ano, mes - 1, dia);
+    data.setFullYear(ano, mes - 1, dia); 
     data.setHours(0, 0, 0, 0);
 
     return ano > 0
         && data.getFullYear() === ano
         && data.getMonth() === mes - 1
-        && data.getDate() === dia
-        && data <= new Date();
+        && data.getDate() === dia   
+        && data <= new Date();     
 }
 
-const validarEmail = configurarValidacao(email, () => emailRegex.test(email.value.trim()) && !email.validity.typeMismatch);
-const validarTelefone = configurarValidacao(telefone, () => /^\(\d{2}\) (?:\d{8}|\d \d{8})$/.test(telefone.value));
-const validarCpf = configurarValidacao(cpf, () => cpfValido(cpf.value));
-const validarNascimento = configurarValidacao(nascimento, () => nascimentoValido(nascimento.value));
+
+nome.addEventListener("input", () => {
+    const valor = nome.value.normalize("NFC").replace(/[^\p{L}\p{M} ]/gu, "");
+    if (nome.value !== valor) nome.value = valor;
+});
+
+aplicarMascara(telefone, 11, digitos => digitos
+    .replace(/^(\d{2})(\d)/, "($1) $2")
+    .replace(/^(\(\d{2}\) \d)(\d{8})$/, "$1 $2"));
+
+aplicarMascara(cpf, 11, digitos => digitos.match(/\d{1,3}/g)?.join(".") ?? "");
+
+aplicarMascara(nascimento, 8, digitos => digitos.replace(
+    /^(\d{2})(\d{1,2})(\d{1,4})?$/,
+    (_, dia, mes, ano) => ano ? `${dia}/${mes}/${ano}` : `${dia}/${mes}`
+));
+
+
+const validadores = [
+    configurarValidacao(email, () => emailRegex.test(email.value.trim()) && !email.validity.typeMismatch),
+    configurarValidacao(telefone, () => telefoneValido(telefone.value)),
+    configurarValidacao(cpf, () => cpfValido(cpf.value)),
+    configurarValidacao(nascimento, () => nascimentoValido(nascimento.value)),
+];
+
+
+function limparTermos() {
+    termosErro.hidden = true;
+    termos.removeAttribute("aria-invalid");
+}
+
+function validarTermos() {
+    limparTermos();
+    if (termos.checked) return true;
+
+    termosErro.hidden = false;
+    termos.setAttribute("aria-invalid", "true");
+    return false;
+}
+
+termos.addEventListener("change", () => {
+    if (termos.checked) limparTermos();
+});
+formulario.addEventListener("reset", limparTermos);
+
+window.addEventListener("unload", function() {});
 
 formulario.addEventListener("submit", (evento) => {
     evento.preventDefault();
-    validarEmail();
-    validarTelefone();
-    validarCpf();
-    validarNascimento();
+
+
+    const resultados = [...validadores.map(checar => checar(true)), validarTermos()];
+
+    if (resultados.every(Boolean)) {
+        window.location.replace(PAGINA_SUCESSO);
+    }
+
     formulario.querySelector('[aria-invalid="true"]')?.focus();
 });
